@@ -858,7 +858,15 @@ body:has(dialog[open]){overflow:hidden}
  --glass:#172e30d6;--glassEdge:#a7daca36;--shadow:0 8px 30px -14px #040f1280,0 1px 3px #09131222
 }
 body{font-family:var(--sans);background:var(--bg);position:relative;isolation:isolate;min-height:100vh;letter-spacing:.01em}
-body:before{content:"";position:absolute;top:var(--bar);inset-inline:0;height:calc(var(--pan) * .23375);z-index:-1;pointer-events:none;background-image:var(--vista);background-position:center top;background-repeat:no-repeat;background-size:var(--pan) auto;mask-image:linear-gradient(black 78%,transparent)}
+body{--artW:var(--pan);--artH:calc(var(--pan) * .23375);--artCenter:50%}
+body:before,#vistaStage{position:absolute;top:var(--bar);inset-inline:0;height:calc(var(--pan) * .23375);z-index:-1;pointer-events:none}
+#vistaStage{overflow:hidden;contain:strict}
+#vistaField{position:absolute;top:0;left:var(--artCenter);transform:translateX(-50%);width:var(--artW);height:var(--artH)}
+#vistaMotion{display:block;position:absolute;pointer-events:none;left:31.25%;top:0;width:31.875%;height:57.486631%;max-width:none}
+.inCourse #vistaStage,.stillVista #vistaField,#vistaMotion[hidden]{display:none}
+@media print{#vistaStage{display:none}}
+@media(prefers-reduced-motion:reduce){#vistaField{display:none}}
+body:before{content:"";background-image:var(--vista);background-position:var(--artCenter) top;background-repeat:no-repeat;background-size:var(--artW) var(--artH);mask-image:linear-gradient(black 78%,transparent)}
 .wrap{width:min(91%,var(--wrap));max-width:var(--wrap)}
 .topbar{background:var(--paper);border:0;box-shadow:0 1px 0 #1b392a09}
 .top{height:var(--bar);gap:14px;justify-content:space-between}
@@ -986,7 +994,7 @@ button.primary:hover:not(:disabled){background:#104f44;color:#fff;border-color:t
  .saveLine{padding-block:10px}
 }
 @media (min-width:1321px) and (max-height:840px){
- body:before{background-size:100% 314px}
+ body{--artW:100%;--artH:314px}
 }
 @media(max-width:1240px){
  :root{--side:366px;--gutter:18px}
@@ -1035,7 +1043,7 @@ button.primary:hover:not(:disabled){background:#104f44;color:#fff;border-color:t
  :root{--bar:60px;--pan:1250px}
  .wrap{width:min(94%,735px)}
  .layout{gap:12px}
- body:before{background-position:calc(50% + 15vw) top}
+ body{--artCenter:calc(50% + 15vw)}
  .layout .hero{min-height:124px;padding-inline:5px;align-self:stretch}
  .hero #mode{font-size:30px}
  .layout .stats{align-self:stretch;justify-content:space-between;gap:10px;padding:9px 16px;min-height:52px;border-radius:15px}
@@ -1063,7 +1071,8 @@ button.primary:hover:not(:disabled){background:#104f44;color:#fff;border-color:t
  :root{--pan:1140px}
  .top nav button{padding:0 9px}
  .top .brand{font-size:18px}
- body:before{background-image:linear-gradient(to right,var(--bg),color-mix(in srgb,var(--bg) 65%,transparent) 34%,transparent 62%),var(--vista);background-size:100% 100%,var(--pan) auto;background-position:center top,calc(50% + 24vw) top}
+ body{--artCenter:calc(50% + 24vw)}
+ #vistaStage:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg),color-mix(in srgb,var(--bg) 65%,transparent) 34%,transparent 62%);mask-image:linear-gradient(black 78%,transparent)}
  .hero .picker>.ico:first-child{display:none}
  .hero .picker,.hero .quick{font-size:12.5px;padding-inline:10px;height:31px;gap:4px;border-radius:9px}
  .hero .picker .ico:last-child{margin:0}
@@ -1129,7 +1138,7 @@ body.focused:before{top:0;opacity:.45}
  .saveLine{padding-block:10px}
 }
 @media(min-width:1600px) and (max-height:840px){
- body:before{background-size:100% 330px}
+ body{--artW:100%;--artH:330px}
 }
 @media(max-width:800px){
  .top nav{display:grid;grid-template-columns:1fr 1fr 1.18fr 1.32fr;gap:3px}
@@ -1314,7 +1323,7 @@ dialog::backdrop{background:#0c231f63;backdrop-filter:blur(5px)}
  .layout .question{padding-block:17px}
  .stem{margin-block:16px}
  .option{min-height:53px}
- body:before{background-size:clamp(1160px,100%,1460px) 279px}
+ body{--artW:clamp(1160px,100%,1460px);--artH:279px}
 }
 @media (max-width:860px), (max-height:710px){
  .question:not(.hasResult) .option,.inputBox{scroll-margin-block:30px}
@@ -1330,10 +1339,12 @@ dialog::backdrop{background:#0c231f63;backdrop-filter:blur(5px)}
  .practiceTip{margin-top:8px}
 }
 @media(min-width:1590px) and (max-height:840px){
- body:before{background-size:1590px 317px;mask-image:linear-gradient(black 78%,transparent),linear-gradient(to right,transparent calc(50% - 795px),black calc(50% - 590px),black calc(50% + 590px),transparent calc(50% + 795px));mask-composite:intersect}
+ body{--artW:1590px;--artH:317px}
+ body:before{mask-image:linear-gradient(black 78%,transparent),linear-gradient(to right,transparent calc(50% - 795px),black calc(50% - 590px),black calc(50% + 590px),transparent calc(50% + 795px));mask-composite:intersect}
 }
 @media(min-width:1460px) and (max-height:750px){
- body:before{background-size:1460px 279px;mask-image:linear-gradient(black 78%,transparent),linear-gradient(to right,transparent calc(50% - 730px),black calc(50% - 566px),black calc(50% + 566px),transparent calc(50% + 730px));mask-composite:intersect}
+ body{--artW:1460px;--artH:279px}
+ body:before{mask-image:linear-gradient(black 78%,transparent),linear-gradient(to right,transparent calc(50% - 730px),black calc(50% - 566px),black calc(50% + 566px),transparent calc(50% + 730px));mask-composite:intersect}
 }
 @media(min-width:1920px) and (min-height:841px){
  body:before{mask-image:linear-gradient(black 78%,transparent),linear-gradient(to right,transparent calc(50% - 960px),black calc(50% - 690px),black calc(50% + 690px),transparent calc(50% + 960px));mask-composite:intersect}
@@ -1454,6 +1465,7 @@ html.dark .top nav button.active{color:#15201c;background:#b8cec6}
 </style>
 </head>
 <body>
+<div id="vistaStage" aria-hidden="true"><div id="vistaField"><canvas id="vistaMotion" width="1020" height="430"></canvas></div></div>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol viewBox="0 0 24 24" id="i-book"><path d="M12 6C8 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-6-1-10 2v14"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-wrong"><path d="M6 3h12a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm14 14H6a2 2 0 0 0-2 2M10 8l4 4m0-4-4 4"/></symbol>
@@ -2217,7 +2229,7 @@ const btn=(act,label,cls='',attrs='')=>'<button type="button" data-act="'+act+'"
 const names={seq:'顺序练习',mix:'乱序练习',wrong:'错题本',stars:'我的收藏',custom:'专项练习'};
 const types=['全部题型','单选题','多选题','填空题','判断题'],chapters=['全部章节','第 4 章','第 5–6 章'];
 const STORE='cryptography-review.cipher-study.offline.98.v1', dlg=$('dialog');
-const initial=()=>({mode:'seq',main:'seq',ch:0,type:0,stars:[],wrong:[],dark:false,sessions:{},notes:{},log:{},prefs:{manual:false,auto:false,big:false,fullGuide:false}});
+const initial=()=>({mode:'seq',main:'seq',ch:0,type:0,stars:[],wrong:[],dark:false,sessions:{},notes:{},log:{},prefs:{manual:false,auto:false,big:false,fullGuide:false,movingVista:true}});
 let state=initial(),storageOK=true,peek=false,noticeId=0,menuKey='',menuOwner=null;
 let original='',storageBlocked=false,externalChange=false,autoTimer=0,focused=false,restorePoint=null;
 function save(){
@@ -2354,6 +2366,7 @@ function renderTop(){
  $('courseHost').classList.toggle('large',state.prefs.big);
  document.documentElement.classList.toggle('dark',state.dark);
  document.documentElement.classList.toggle('big',state.prefs.big);
+ document.documentElement.classList.toggle('stillVista',!state.prefs.movingVista);
  document.querySelector('meta[name=theme-color]').content=state.dark?'#101d21':'#f7f7f0';
  $('theme').innerHTML=icon(state.dark?'sun':'moon');
  $('theme').title=state.dark?'切换浅色模式':'切换深色模式';
@@ -2745,7 +2758,7 @@ function safeState(input){
  const out=initial();
  out.stars=cleanIds(input.stars);out.wrong=cleanIds(input.wrong);
  out.dark=input.dark===true;
- for(const k in out.prefs)out.prefs[k]=input.prefs?.[k]===true;
+ for(const k in out.prefs)if(typeof input.prefs?.[k]==="boolean")out.prefs[k]=input.prefs[k];
  out.main=input.main==='mix'?'mix':'seq';
  out.mode=typeof input.mode==='string'&&Object.hasOwn(names,input.mode)?input.mode:out.main;
  out.ch=[1,2].includes(input.ch)?input.ch:0;
@@ -2896,6 +2909,7 @@ function settings(){
  openDlg('练习设置',pref('manual','手动提交','单选和判断题也能先选好，再提交。')+
  pref('fullGuide','答对也展开解析','答错或查看答案时默认展开。和自动跳题二选一。')+
  pref('auto','答对后自动下一题','约 1.5 秒后跳题，阅读解析时暂停。')+pref('big','放大字号','放大题目、选项和解析内容。')+
+ pref('movingVista','山水动效','让水波、飞鸟和薄雾缓缓移动。系统开启“减少动态效果”时保持静止。')+
  '<h3 class="miniTitle">客观题进度备份</h3><p class="subtle">'+(storageOK?'记录保存在当前浏览器里。更换设备、移动网页或清理缓存前，建议导出。':'当前已暂停保存。请先导出本页进度，防止记录丢失。')+'</p>'+
  '<div class="dataButtons">'+btn('export',icon('downfile')+'导出进度','btn')+btn('import',icon('upfile')+'导入进度','btn')+'</div>'+
  (storageBlocked&&original?btn('original','下载未读取的原始记录','link'):'')+btn('help',icon('keyboard')+'快捷键说明','link'));
@@ -3503,6 +3517,272 @@ return {align,close:()=>menu(false),jump:moveTo};
 draw();
 window.addEventListener('hashchange',syncCourse);
 syncCourse();
+
+</script>
+<script>
+// This layer uses the original panorama's coordinates, offset by 900 px in x.
+// Only the central sky and lake are painted. The CSS panorama stays underneath.
+(()=>{
+ 'use strict';
+ const doc=document.documentElement, canvas=document.getElementById('vistaMotion');
+ const c=canvas.getContext('2d');
+ if(!c || !('IntersectionObserver' in window))return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const {sin,cos,PI,abs,exp}=Math, TAU=PI*2;
+ const mix=(a,b,f)=>a+(b-a)*f;
+ const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+ const surface=(w,h)=>{const el=document.createElement('canvas');el.width=w;el.height=h;return el.getContext('2d')};
+ let seed=18372;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const flock=[
+   [488,86,17,0,.2],[538,64,14,0,.7],[576,81,10,0,1.45],[524,104,10.5,0,2],
+   [846,128,10,1,.25],[872,111,6.8,1,1.1]
+ ];
+ // Use sky texture immediately above each silhouette while its wings are in motion.
+ // A feathered boundary preserves the grain. The source itself is never changed.
+ function sky(img){
+   const bg=surface(460,116);
+   for(const [x,y,r] of flock){
+     const w=Math.ceil(r+10),h=Math.ceil(r*.49+8);
+     const tile=surface(2*w,2*h);
+     tile.drawImage(img,900+x-w,y-h-21,w*2,h*2,0,0,w*2,h*2);
+     tile.globalCompositeOperation='destination-in';
+     tile.translate(w,h);tile.scale(w,h);
+     const mask=tile.createRadialGradient(0,0,.73,0,0,1);
+     mask.addColorStop(0,'#fff');mask.addColorStop(1,'rgba(255,255,255,0)');
+     tile.fillStyle=mask;tile.fillRect(-1,-1,2,2);
+     bg.drawImage(tile.canvas,x-w-445,y-h-36)
+   }
+   return bg.canvas
+ }
+ function birds(t,night){
+   c.fillStyle=night?'#0d202e':'#234846';
+   for(let i=0;i<flock.length;i++){
+     const [x0,y0,r,g,p]=flock[i],v=g?13.1:17.5;
+     // Two flocks follow separate rising arcs. Fade into the distant valley at each end.
+     const travel=(t*v+x0-(g?846:488)+(g?546:188))%702;
+     const x=300+travel+3*sin(t*.59+p), u=travel/702;
+     const edge=ease(travel/86)*ease((702-travel)/96);
+     const y=y0+(g? -30+30*cos((x-846)*.009)-.3*Math.max(0,x-846) : 14*sin((x-488)*.011)-.052*(x-488))
+                 +3.5*sin(.62*t+1.8*p)+2.3*sin(.26*t+i);
+     // The wrist follows the shoulder, with the wingtips lagging on the upstroke.
+     const beat=t*(6.9+i*.47)+p+.42*sin(t*1.2+p);
+     const flap=ease((sin(1.10*t+.65*p)+.52)*1.6);
+     const lift=mix(.28+.07*sin(2*t+p),.13+.55*cos(beat),flap);
+     const wrist=mix(.25,.2+.28*cos(beat+.59),flap);
+     const span=.94+.07*sin(beat)*flap-.075*abs(lift);
+     c.save();c.translate(x,y+flap*1.05*cos(beat));c.rotate(.10*sin(.55*t+i)+.047*cos(t*.36+p));
+     c.scale(r,r);c.globalAlpha=(night?.91:.93)*edge*(.78+.22*sin(PI*u));
+     c.beginPath();
+     for(const side of [-1,1]){
+       const tip=side*span*(1+side*.055);
+       c.moveTo(-.07*side,0);
+       c.bezierCurveTo(side*.23,-wrist*.95,side*.45,-wrist-lift*.29,tip,-lift);
+       c.bezierCurveTo(side*.61,-lift*.71,side*.40,-wrist+.15,side*.065,.135);
+       c.lineTo(0,.19);c.closePath();
+     }
+     c.fill();c.restore()
+   }
+ }
+ // Periodic value noise produces soft, seamless wisps at several spatial scales.
+ function noise(nx,ny){
+   const grid=Float32Array.from({length:nx*(ny+1)},rand);
+   return (u,v)=>{
+     const x=u*nx,y=v*ny,i=x|0,j=y|0,a=i+nx*j,b=(i+1)%nx+nx*j;
+     return mix(mix(grid[a],grid[b],ease(x-i)),mix(grid[a+nx],grid[b+nx],ease(x-i)),ease(y-j))
+   }
+ }
+ function wisp(rgb){
+   const w=800,h=72,ctx=surface(w,h),pixels=ctx.createImageData(w,h);
+   const n=noise(7,4),m=noise(19,9),k=noise(57,21),bend=noise(6,1);
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+     const i=(y*w+x)*4,u=x/w,v=y/h;
+     const z=v-.5+.32*(bend(u,.55)-.5);
+     const base=.58*n(u,v)+.30*m(u,v)+.12*k(u,v);
+     const a=(.55*exp(-z*z*23)+.45*exp(-z*z*168))*ease((base-.23)*2.05);
+     pixels.data[i]=rgb[0];pixels.data[i+1]=rgb[1];pixels.data[i+2]=rgb[2];pixels.data[i+3]=a*255
+   }
+   ctx.putImageData(pixels,0,0);return ctx.canvas
+ }
+ const fog=surface(610,175);
+ const vignette=fog.createLinearGradient(0,0,610,0);
+ for(const [p,a] of [[0,0],[.18,.58],[.4,1],[.66,1],[.9,.35],[1,0]])vignette.addColorStop(p,'rgba(255,255,255,'+a+')');
+ function light(x,y,size,tint){
+   const gradient=c.createRadialGradient(x,y,0,x,y,size);
+   gradient.addColorStop(0,'rgba('+tint+',.5)');gradient.addColorStop(.35,'rgba('+tint+',.35)');gradient.addColorStop(1,'rgba('+tint+',0)');
+   return gradient
+ }
+ function vapour(t,art){
+   c.save();
+   c.fillStyle=art.glow;c.globalAlpha=.27+.16*sin(.8*t);
+   c.fillRect(543,-72,362,362);
+   fog.clearRect(0,0,610,175);
+   for(const [j,speed,offset,y,h,alpha] of [[0,15,70,128,73,.77],[1,23,410,98,37,.88],[0,9,570,152,50,.62],[1,16,310,114,20,.61],[0,12,224,81,43,.54]]){
+     const dx=((offset+speed*t)%800)-800;
+     const dy=y-h/2+5.8*sin(.41*t+offset);
+     fog.globalAlpha=alpha*(.89+.11*sin(.66*t+offset));
+     fog.drawImage(art.fogs[j],dx,dy,800,h);
+     fog.drawImage(art.fogs[j],dx+800,dy,800,h)
+   }
+   fog.globalAlpha=1;fog.globalCompositeOperation='destination-in';
+   fog.fillStyle=vignette;fog.fillRect(0,0,610,175);
+   fog.globalCompositeOperation='source-over';
+   c.drawImage(fog.canvas,416,0);c.restore()
+ }
+ // Outline of the lake, with a cutout for the boat, boatman, pole and shoreline.
+ const lake=new Path2D('M528 249L671 247L669 262L907 262L907 274L880 276L862 292L913 302L1030 301L1003 347L944 355L898 374L887 394L794 374L753 390L722 415L592 417L470 399L357 378L220 320L125 314L125 296L423 295L421 283L398 278L580 274Z M571 296L601 296L606 280L638 279L651 286L660 289L644 271L649 266L660 272L667 269L676 276L672 282L692 295L701 292L697 298L716 311L711 314L692 302L681 308L657 310L595 310L580 304Z');
+ // Precompute the dabs of light. Motion follows the same crests each frame,
+ // so the sparkle builds up and fades instead of jumping between random pixels.
+ const behindWater=seed;
+ const facets=Array.from({length:358},(_,i)=>{
+   const lit=i<161, depth=rand()**1.23, y=263+depth*139;
+   const x=lit?727+(rand()+rand()-1)*(64+depth*139):150+rand()*865;
+   const span=(lit?4+rand()**1.5*20:7+rand()*42)*(.76+.68*depth);
+   return {x,y,depth,lit,span,phase:rand()*TAU,speed:1.3+rand()*1.1,height:1.4+rand()*2.1,tone:rand()}
+ });
+ // Spread out the strongest reflections along the sun or moon's path.
+ const highlights=[
+   [714,267,5],[743,272,7],[723,278,8],[697,280,6],[750,288,10],[775,292,6],
+   [716,298,7],[732,302,9],[760,310,9],[799,312,7],[692,318,7],[742,321,10],
+   [722,328,8],[778,332,10],[648,335,7],[675,341,8],[753,346,11],[706,351,10],
+   [818,346,7],[736,361,8],[657,370,9],[775,381,10],[702,390,7],
+   [531,284,5],[490,306,7],[414,321,6],[556,324,7],[342,311,6],[577,341,6],
+   [859,313,6],[900,333,6],[920,304,5],[866,280,5],[588,372,7]
+ ].map(([x,y,size],i)=>({x,y,size,lit:i<23,phase:rand()*TAU,rate:1.85+rand()*1.6}));
+ seed=behindWater;
+ function reflection(night){
+   const wash=surface(372,166);
+   // A warm wash between the reflected glints, widening toward the viewer.
+   for(let y=0;y<166;y++){
+     const r=38+.57*y, g=wash.createLinearGradient(186-r,0,186+r,0);
+     const ink=night?'255,198,101':'255,170,60';
+     const amount=(night?.22:.45)*ease(y/11)*ease((155-y)/65);
+     for(const [p,k] of [[0,0],[.23,.46],[.5,1],[.77,.46],[1,0]])
+       g.addColorStop(p,'rgba('+ink+','+(amount*k)+')');
+     wash.fillStyle=g;wash.fillRect(0,y,372,1)
+   }
+   return wash.canvas
+ }
+ function gleam(rgb){
+   const g=surface(80,64);g.translate(40,32);
+   const halo=g.createRadialGradient(0,0,0,0,0,29);
+   for(const [p,a] of [[0,1],[.15,.9],[.36,.52],[.68,.13],[1,0]])halo.addColorStop(p,'rgba('+rgb+','+a+')');
+   g.fillStyle=halo;g.fillRect(-34,-32,68,64);
+   g.fillStyle='#fffef1';
+   g.beginPath();g.moveTo(-39,0);
+   g.quadraticCurveTo(-3,-1,0,-21);g.quadraticCurveTo(3,-1,39,0);
+   g.quadraticCurveTo(3,1,0,21);g.quadraticCurveTo(-3,1,-39,0);g.fill();
+   g.beginPath();g.ellipse(0,0,6,4,0,0,TAU);g.fill();
+   return g.canvas
+ }
+ const dayLight=gleam('255,176,42'),moonLight=gleam('255,224,141'),silver=gleam('240,254,248');
+ const sunWash=reflection(false),moonWash=reflection(true);
+ function wave(x,y,w,h){
+   c.beginPath();c.moveTo(x-w,y);
+   c.quadraticCurveTo(x-.2*w,y-h,x+w,y+.14*h);
+   c.quadraticCurveTo(x+.16*w,y+h,x-w,y);c.fill()
+ }
+ function water(t,night){
+   c.save();c.clip(lake,'evenodd');
+   c.globalAlpha=.8+.14*sin(1.76*t);
+   c.drawImage(night?moonWash:sunWash,540+6*sin(.77*t),258);
+   // Two crossing sets of ripples catch the light on the front edge.
+   for(const {x,y,depth,lit,span,phase,speed,height,tone} of facets){
+     const a=sin(.038*x+.32*y-t*2.42+phase*.57),b=cos(y*.48-x*.034+t*speed);
+     const v=ease(.42+.42*a+.32*b);
+     if(v<.035)continue;
+     const wx=x+(8+depth*15)*sin(t*.93+phase)+4.4*b;
+     const wy=y+(1.7+2.2*depth)*sin(phase+t*1.48)+1.05*a;
+     const r=span*(.26+.86*v),h=height*(1+.45*depth);
+     const alpha=v*(1-.3*depth)*ease((409-y)/44);
+     if(lit){
+       c.fillStyle=night?'#ffbc55':'#e68d2c';c.globalAlpha=(night?.56:.86)*alpha;
+       wave(wx,wy+.78,r*1.28,h*1.35);
+       c.fillStyle=tone<.36?'#ffe19a':'#fffef3';c.globalAlpha=alpha;
+       wave(wx-.16*r,wy-1.08,r*.91,h);
+       if(v>.65){c.globalAlpha=(v-.65)*2.5;wave(wx+.9*r,wy-1,.32*r,h*.68)}
+     }else{
+       c.fillStyle=night?'#70b5b2':'#307a79';c.globalAlpha=alpha*(night?.28:.42);
+       wave(wx,wy+1,r,h*.97);
+       c.fillStyle=tone<.35?'#ffeec1':'#fffef3';c.globalAlpha=alpha*(night?.38:.85);
+       wave(wx+.14*r,wy-1,r*.74,h*.9)
+     }
+   }
+   // The oar breaks the reflection. Each ring expands and loses contrast.
+   c.lineWidth=1.55;
+   for(let k=0;k<3;k++){
+     const age=(t*.245+k/3)%1;
+     c.strokeStyle=night?'#fff0bb':'#3b8076';c.globalAlpha=.59*sin(PI*age)*(1-age);
+     c.beginPath();c.ellipse(712,312,5+age*56,1+age*8,0,-.28,PI+.37);c.stroke()
+   }
+   // Very short sun glints sit on broader, slower moving ribbons of light.
+   for(const {x,y,size,lit,phase,rate} of highlights){
+     const a=sin(phase+t*rate+.65*sin(.68*t+phase));
+     const v=ease((a-.15)*1.18);
+     if(v<.015)continue;
+     const u=x+10*sin(.88*t+phase)+2*cos(y*.31+2.5*t);
+     const w=y+2.25*sin(t*1.42+phase)+.85*a;
+     const s=size*(.35+.65*v);
+     c.fillStyle=lit?(night?'#ffcd70':'#faab39'):(night?'#75adaf':'#488b86');
+     c.globalAlpha=(lit?.91:.53)*v;wave(u,w+1.2,s*2.4,4.2);
+     c.fillStyle=lit?'#fffdeb':'#f6fffc';c.globalAlpha=(lit?1:.81)*v;
+     wave(u+.8,w-.65,s*1.8,3.2);
+     const glow=ease((a-.56)/.44);
+     if(glow>.01){
+       c.globalAlpha=glow*(lit?1:.72);
+       const r=s*(.85+glow*.85);
+       c.drawImage(lit?(night?moonLight:dayLight):silver,u-r,w-.8*r,2*r,1.6*r)
+     }
+   }
+   c.restore()
+ }
+ const cache=new Map();
+ function paintSource(night){
+   if(!cache.has(night)){
+     const src=getComputedStyle(doc).getPropertyValue('--vista').trim().match(/^url\(["']?(data:image\/webp;base64,[^'")]+)/);
+     if(!src)return Promise.reject(new Error('No panorama'));
+     const image=new Image();image.src=src[1];
+     cache.set(night,image.decode().then(()=>{
+       if(image.naturalWidth!==3200||image.naturalHeight!==748)throw Error('Unexpected landscape size');
+       return {night,sky:sky(image),glow:light(724,110,180,night?'252,250,194':'255,189,89'),
+               fogs:night?[wisp([187,209,211]),wisp([114,143,159])]:[wisp([255,253,241]),wisp([255,255,248])]}
+     }))
+   }
+   return cache.get(night)
+ }
+ let visible=false,active=null,request=0,step=0,prev=0,elapsed=0,lastDraw=0,mode=null;
+ function draw(ts){
+   if(!active)return;
+   if(ts<lastDraw+32){request=requestAnimationFrame(draw);return}
+   lastDraw=ts;
+   if(prev)elapsed+=Math.min(.095,(ts-prev)*.001);
+   prev=ts;
+   c.setTransform(1,0,0,1,-100,0);
+   c.clearRect(100,0,1020,430);
+   c.drawImage(active.sky,445,36);
+   vapour(elapsed,active);
+   birds(elapsed,active.night);
+   water(elapsed,active.night);request=requestAnimationFrame(draw);
+ }
+ function sync(){
+   const allowed=visible&&!document.hidden&&!reduce.matches&&!doc.matches('.inCourse,.stillVista');
+   const next=allowed?doc.classList.contains('dark'):null;
+   if(mode===next)return;
+   mode=next;const id=++step;
+   cancelAnimationFrame(request);prev=lastDraw=0;active=null;canvas.hidden=true;
+   if(!allowed)return;
+   paintSource(next).then(art=>{
+     if(id!==step)return;
+     active=art;canvas.hidden=false;draw(performance.now())
+   }).catch(()=>{if(id===step)canvas.hidden=true})
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(document.getElementById('vistaStage'));
+ new MutationObserver(sync).observe(doc,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',sync);
+ reduce.addEventListener('change',sync)
+})();
+
+
 
 </script>
 </body></html>
