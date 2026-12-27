@@ -2216,7 +2216,7 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const btn=(act,label,cls='',attrs='')=>'<button type="button" data-act="'+act+'" class="'+cls+'" '+attrs+'>'+label+'</button>';
 const names={seq:'顺序练习',mix:'乱序练习',wrong:'错题本',stars:'我的收藏',custom:'专项练习'};
 const types=['全部题型','单选题','多选题','填空题','判断题'],chapters=['全部章节','第 4 章','第 5–6 章'];
-const STORE='cipher-study.offline.98.v1', dlg=$('dialog');
+const STORE='cryptography-review.cipher-study.offline.98.v1', dlg=$('dialog');
 const initial=()=>({mode:'seq',main:'seq',ch:0,type:0,stars:[],wrong:[],dark:false,sessions:{},notes:{},log:{},prefs:{manual:false,auto:false,big:false,fullGuide:false}});
 let state=initial(),storageOK=true,peek=false,noticeId=0,menuKey='',menuOwner=null;
 let original='',storageBlocked=false,externalChange=false,autoTimer=0,focused=false,restorePoint=null;
@@ -3232,7 +3232,7 @@ function showFrame(el,i){
 }
 function norm(x){return String(x).normalize('NFKC').trim().toUpperCase().replace(/[\s()。！!]/g,'').replace(/−/g,'-').replace(/、/g,',')}
 
-const key='crypto-final-22-43-v2'
+const key='cryptography-review.crypto-final-22-43-v2'
 let saved={values:[],graded:false}, view='',inspecting=false
 const store=()=>{try{localStorage.setItem(key,JSON.stringify(saved))}catch{one('#storage').textContent='当前窗口无法保存草稿，关闭前请复制作答。'}}
 try{const z=JSON.parse(localStorage.getItem(key));if(Array.isArray(z?.values))saved=z}catch{}
@@ -3273,7 +3273,7 @@ one('#basics').innerHTML=D.intro.map(t=>'<h4>'+t[0]+'</h4>'+t[1].replace(/<detai
 one('#nav').innerHTML=nav
 one('#reader').innerHTML=read
 one('#paper').innerHTML=paper
-const learnedKey='crypto-study-completed-lessons.v1'
+const learnedKey='cryptography-review.crypto-study-completed-lessons.v1'
 const checks=all('.learnCheck'),lessonItems=all('.lessonItem')
 const lessonLabels=lessonItems.map(el=>el.getAttribute('aria-label'))
 const knownLessons=new Set(L.map(l=>l.no))
