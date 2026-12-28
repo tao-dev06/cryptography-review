@@ -1466,11 +1466,42 @@ html.dark .top nav button.active{color:#15201c;background:#b8cec6}
 }
 
 
-/* Keep the header in flow so the text does not jump when it slides away. */
-.inCourse{--navMotion:180ms cubic-bezier(.22,.68,.35,1)}
-.inCourse.readingDown .topbar{transform:translateY(-100%);pointer-events:none}
-@media screen and (prefers-reduced-motion:no-preference){
- .inCourse .topbar{transition:transform var(--navMotion)}
+/* The reading view keeps its header setting until the reader changes it. */
+#courseBarSwitch{display:none}
+.inCourse #courseBarSwitch{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+ font:550 13px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;padding:5px 9px;min-height:32px;border-radius:7px;
+ color:var(--blueText);background:var(--paper);border:1px solid var(--ctl-edge,var(--edge));
+ box-shadow:0 1px 2px #2439580c
+}
+#courseBarSwitch svg{width:17px;height:17px;flex:none}
+#courseBarSwitch[aria-expanded=true] svg{transform:rotate(180deg)}
+.inCourse #courseBarSwitch:is(:hover,:focus-visible){color:var(--blueText);background:var(--pale);border-color:currentColor}
+@media(min-width:801px){
+ .inCourse.barFolded .topbar{display:none}
+ #courseHost>#courseBarSwitch{position:absolute;top:13px;right:19px;z-index:1}
+ #courseHost.usingTools>#courseBarSwitch{right:14px;width:34px;height:38px;padding-inline:0}
+ #courseHost.usingTools>#courseBarSwitch span{display:none}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #courseHost.usingTools>#courseBarSwitch{right:8px}
+}
+@media(min-width:801px) and (max-height:650px){
+ #courseHost:not(.usingTools)>#courseBarSwitch{top:5px;min-height:28px;padding-block:3px}
+}
+@media(max-width:800px){
+ .inCourse .top .tools #courseBarSwitch{padding-inline:7px}
+ .inCourse.barFolded .top{display:flex;height:39px;padding:0;align-items:center}
+ .inCourse.barFolded .top :is(.brand,nav,#coursePrint,#theme){display:none!important}
+ .inCourse.barFolded .top .tools{width:100%;justify-content:space-between}
+ .inCourse.barFolded .top .tools button{height:31px;min-height:31px;padding-block:0}
+ .inCourse.barFolded #courseIndex span{display:inline}
+}
+@media(max-width:470px){
+ .inCourse:not(.barFolded) #courseBarSwitch span{display:none}
+}
+@media(max-width:375px){
+ .inCourse:not(.barFolded) #courseIndex span{display:none}
 }
 </style>
 </head>
@@ -1524,7 +1555,7 @@ html.dark .top nav button.active{color:#15201c;background:#b8cec6}
 <symbol viewBox="0 0 24 24" id="i-guide"><path d="M3 4h8a2 2 0 0 1 2 2v14a3 3 0 0 0-3-2H3zM13 7l2-2h6v13h-5l-3 2M6 8h4m-4 4h3"/></symbol>
 </defs></svg>
 
-<header class="topbar">
+<header class="topbar" id="studyHeader">
  <div class="wrap top">
   <div class="brand">
    <svg width="42" height="42" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
@@ -1543,6 +1574,7 @@ html.dark .top nav button.active{color:#15201c;background:#b8cec6}
    <i class="divider"></i>
    <button id="shortcut" data-act="help" title="快捷键说明" aria-label="快捷键说明"><svg class="ico"><use href="#i-keyboard"/></svg></button>
    <button id="theme" data-act="theme"></button>
+   <button type="button" id="courseBarSwitch" slot="barAction" aria-expanded="true" aria-controls="studyHeader" aria-label="收起顶栏" title="收起顶栏"><span>收起顶栏</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 7 7 7-7"/></svg></button>
    <button id="settings" data-act="settings" title="练习设置与进度备份" aria-label="练习设置与进度备份"><svg class="ico"><use href="#i-settings"/></svg></button>
   </div>
  </div>
@@ -2333,11 +2365,9 @@ button.btn.grade{padding:11px 20px;min-height:44px}
    .wrap{grid-template-columns:clamp(270px,29vw,310px) minmax(0,1fr);gap:20px}
  }
  @media(min-width:801px){#side{top:var(--readerTop,var(--bar));height:calc(100dvh - var(--readerTop,var(--bar)))}}
- @media screen and (prefers-reduced-motion:no-preference){
-   :host(.navSliding) #reader .prompt,:host(.navSliding) #side{transition:top var(--navMotion)}
- }
- @media screen and (min-width:801px) and (prefers-reduced-motion:no-preference){
-   :host(.navSliding) #side{transition:top var(--navMotion),height var(--navMotion)}
+ @media(min-width:801px){
+   :host(.usingTools) #side #railModes{margin-right:41px}
+   :host(.usingTools) #side #railModes button{padding-inline:4px}
  }
  #side .brand{padding-block:15px 11px}
  #railModes{display:flex;gap:7px;margin:0 8px 14px;flex:none}
@@ -2527,6 +2557,7 @@ button.btn.grade{padding:11px 20px;min-height:44px}
 </style>
 <div class="wrap">
 <aside id="side" aria-label="连续讲解目录">
+<slot name="barAction"></slot>
 <div class="brand">
 <svg aria-hidden="true" width="40" height="42" viewBox="0 0 40 42"><rect width="40" height="42" rx="11" fill="#05675f"/><path d="M10 11Q16 10 20 14Q24 10 30 11V30Q24 29 20 32Q16 29 10 30Z M20 14V32" fill="none" stroke="white" stroke-width="1.7"/><path d="M25 8H29V19L27 17L25 19Z" fill="#ffce88"/></svg>
 <div>大题讲义<small id="readingCount">共 22 题 · 43 个自测空</small></div><button id="close" aria-label="收起目录">×</button>
@@ -3596,16 +3627,16 @@ function showCourse(target='',fromURL=false){
    lessonUI=startCourse(root,host);
   }
  }
- lessonUI.close();lessonUI.measure();
+ lessonUI.close();lessonUI.restoreBar();
  if(!entering&&!target&&!fromURL)target='begin';
  if(target||fromURL){lessonAnchor=target;lessonUI.jump(target||'begin')}
  else window.scrollTo(0,lessonOffset);
  if(!fromURL)setRoute(courseURL(lessonAnchor),entering);
- lessonUI.syncPosition();
+ lessonUI.align();
 }
 function leaveCourse(fromURL=false){
  lessonOffset=scrollY;lessonUI.close();reading=false;
- $('courseHost').hidden=true;document.documentElement.classList.remove('inCourse','readingDown');
+ $('courseHost').hidden=true;document.documentElement.classList.remove('inCourse','barFolded');
  renderTop();window.scrollTo(0,quizOffset);
  if(!fromURL)setRoute('',false);
 }
@@ -3757,7 +3788,7 @@ one('#l2-9').addEventListener('click',e=>{
    active.focus({preventScroll:true})
    active.scrollIntoView({block:'center',behavior:'instant'})
  }
- syncPosition()
+ align()
 })
 const learnedKey='crypto-study-completed-lessons.v1'
 const heldKey='cryptography-review.held-lessons.v1'
@@ -3906,40 +3937,30 @@ root.addEventListener('click',async e=>{
  const el=t.closest('.demo')
  if(el&&t.tagName==='BUTTON')showFrame(el,Number(el.dataset.at)+(t.classList.contains('nextstage')?1:-1))
 })
-const lectureBar=document.querySelector('.topbar')
-const pageRoot=document.documentElement
-let pinHeight=0,navOrigin=0,slideTimer
-function setBarHidden(hidden){
- if(!reading||pageRoot.classList.contains('readingDown')===hidden)return
- host.classList.add('navSliding')
- clearTimeout(slideTimer)
- slideTimer=setTimeout(()=>host.classList.remove('navSliding'),220)
- pageRoot.classList.toggle('readingDown',hidden)
+const lectureBar=document.getElementById('studyHeader')
+const barSwitch=document.getElementById('courseBarSwitch')
+const barPreference='cryptography-review.lecture.barFolded.v1'
+let pinHeight=0,barFolded=false
+try{barFolded=localStorage.getItem(barPreference)==='1'}catch{}
+function restoreBar(){
+ // One control, in the desktop sidebar or beside the mobile directory button.
+ const parent=mobileRail.matches?courseIndex.parentElement:host
+ if(barSwitch.parentElement!==parent)parent.append(barSwitch)
+ if(!reading)return
+ document.documentElement.classList.toggle('barFolded',barFolded)
+ const label=barFolded?'展开顶栏':'收起顶栏'
+ barSwitch.querySelector('span').textContent=label
+ barSwitch.title=label
+ barSwitch.setAttribute('aria-label',label)
+ barSwitch.setAttribute('aria-expanded',String(!barFolded))
  measureShelf()
- navOrigin=window.scrollY
 }
-function syncPosition(){
- // A jump to a topic or example is not a direction change.
- navOrigin=window.scrollY
- if(navOrigin<=lectureBar.offsetHeight)setBarHidden(false)
+barSwitch.addEventListener('click',()=>{
+ barFolded=!barFolded
+ try{localStorage.setItem(barPreference,barFolded?'1':'0')}catch{}
+ restoreBar()
  align()
-}
-function followReading(){
- if(!reading||host.hidden)return
- const y=Math.max(0,Math.min(window.scrollY,pageRoot.scrollHeight-window.innerHeight))
- if(y<=lectureBar.offsetHeight){
-   setBarHidden(false)
-   navOrigin=y
- }else if(pageRoot.classList.contains('readingDown')){
-   navOrigin=Math.max(navOrigin,y)
-   if(navOrigin-y>=8)setBarHidden(false)
- }else{
-   navOrigin=Math.min(navOrigin,y)
-   if(y-navOrigin>=18)setBarHidden(true)
- }
- align()
-}
-lectureBar.addEventListener('focusin',()=>setBarHidden(false))
+})
 const targets=[one('#begin'),...all('.readunit'),one('#test'),one('#appendix')]
 function align(){
  if(!reading)return;
@@ -3957,7 +3978,7 @@ function align(){
  revealLesson()
 }
 root.addEventListener('keydown',e=>{if(e.key==='Escape'){if(host.classList.contains('usingTools'))setLookup('');else menu(false)}})
-window.addEventListener('scroll',()=>{if(!inspecting){inspecting=true;requestAnimationFrame(()=>{inspecting=false;followReading()})}},{passive:true})
+window.addEventListener('scroll',()=>{if(!inspecting){inspecting=true;requestAnimationFrame(()=>{inspecting=false;align()})}},{passive:true})
 
 const search=one('#search'),focusOnly=one('#focusOnly')
 let prioritiesOnly=false
@@ -4010,7 +4031,7 @@ function revealLesson(){
 }
 function measureShelf(){
  if(!reading||host.hidden)return
- const head=pageRoot.classList.contains('readingDown')?0:lectureBar.offsetHeight
+ const head=lectureBar.offsetHeight
  const drawer=mobileRail.matches&&activeRef?one('#side').offsetHeight:0
  const put=(k,n)=>{if(host.style.getPropertyValue(k)!==n+'px')host.style.setProperty(k,n+'px')}
  put('--readerTop',head)
@@ -4088,13 +4109,11 @@ const shelfObserver=new ResizeObserver(()=>{
 for(const el of [lectureBar,one('#side')])shelfObserver.observe(el)
 mobileRail.addEventListener('change',()=>{
  if(!mobileRail.matches)menu(false)
- measureShelf()
+ restoreBar()
 })
-measureShelf()
 
 function moveTo(id){
  if(id==='formulas'||id==='math'){setLookup(id);return}
- if(id==='begin')setBarHidden(false)
  const t=root.getElementById(id);
  if(!t||!t.closest('article'))window.scrollTo(0,0);
  else {
@@ -4102,7 +4121,7 @@ function moveTo(id){
    if(prompt && !t.matches('.readunit')) t.style.scrollMarginTop=(pinOffset()+prompt.offsetHeight+10)+'px'
    t.scrollIntoView({block:'start',behavior:'instant'})
  }
- syncPosition();
+ align();
 }
 root.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
@@ -4112,7 +4131,7 @@ root.addEventListener('click',e=>{
  setRoute(courseURL(lessonAnchor),false);
  moveTo(lessonAnchor);
 });
-return {syncPosition,measure:measureShelf,close:()=>menu(false),jump:moveTo};
+return {align,restoreBar,close:()=>menu(false),jump:moveTo};
 }
 draw();
 window.addEventListener('hashchange',syncCourse);
