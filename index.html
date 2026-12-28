@@ -2559,6 +2559,93 @@ button.btn.grade{padding:11px 20px;min-height:44px}
  #l3-10 .pTry td button{color:black!important;background:none!important;font-size:10pt;padding:0}
  #l3-10 .pTry caption{font-size:11pt;text-align:center;padding-bottom:3pt}
 }
+/* 4-15 · 两种运算共用同一张模 23 的坐标纸 */
+#ec415{
+ --ec-point:#8394ad;--ec-line:#3f77b8;--ec-third:#9c5a14;--ec-sum:#08745e;
+ color:var(--ink);font:400 16px/1.7 var(--font);font-variant-numeric:tabular-nums;
+ border:1px solid var(--ctl-edge);border-radius:11px;background:var(--paper);margin:0 0 22px;
+}
+:host(.night) #ec415{--ec-point:#899699;--ec-line:#99c3f5;--ec-third:#f4bd79;--ec-sum:#81dac3}
+#ec415 .ecHeader,#ec415 .ecNav,#ec415 .ecRange{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ec415 .ecHeader{border-bottom:1px solid var(--edge);padding:12px 18px}
+#ec415 h3{display:flex;gap:8px;align-items:center;font:650 18px/1.5 var(--font);margin:0}
+#ec415 h3 svg{width:21px;flex:none;color:var(--green)}
+#ec415 button{display:inline-flex;align-items:center;justify-content:center;color:var(--body);white-space:nowrap;min-height:36px;border-radius:7px;font:550 14px/1.35 var(--font);padding:6px 12px;border:1px solid var(--ctl-edge);background:var(--paper)}
+#ec415 button:enabled:hover{background:var(--pale);border-color:var(--green);color:var(--green)}
+#ec415 button:focus-visible,#ec415 input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#ec415 .ecModes{display:flex;gap:6px}
+#ec415 .ecModes button[aria-pressed=true],#ec415 .ecNext{color:var(--on-strong);background:var(--strong);border-color:var(--strong)}
+#ec415 .ecNext:hover{filter:brightness(1.08)}
+#ec415 .ecColumns{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:11px 20px;padding:14px 18px 18px}
+#ec415 .ecPlot{grid-area:1 / 1 / 3 / 2;min-width:0;align-self:center;margin:0}
+#ec415 .ecGrid{display:block;width:100%;max-height:clamp(286px,43dvh,362px);margin:auto;overflow:visible;font:500 13px/1 var(--mono)}
+#ec415 .ecGrid text{user-select:none}
+#ec415 .ecMark{font:bold 14.5px/1 var(--mono);paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+#ec415 .ecKey{display:flex;justify-content:center;gap:5px 15px;flex-wrap:wrap;font-size:13px;line-height:1.55;color:var(--gray);min-height:21px}
+#ec415 .ecKey span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#ec415 .ecKey i{width:8px;height:8px;border-radius:50%;background:var(--ec-point)}
+#ec415 .ecKey .line{border-radius:1px;background:var(--ec-line)}
+#ec415 .ecKey .given{background:var(--green)}
+#ec415 .ecKey .third{background:var(--ec-third);border-radius:0;transform:rotate(45deg)}
+#ec415 .ecKey .sum{background:var(--ec-sum)}
+#ec415 .ecSteps{grid-area:1 / 2;display:flex;gap:2px;border-bottom:1px solid var(--edge)}
+#ec415 .ecSteps button{position:relative;min-width:0;padding:5px 0 8px;flex:1;gap:4px;color:var(--gray);border:0;border-radius:4px 4px 0 0;font-size:14px}
+#ec415 .ecSteps button small{font:500 13px var(--mono)}
+#ec415 .ecSteps button[aria-current=step]{font-weight:650;color:var(--green);box-shadow:inset 0 -2px currentColor}
+#ec415 .ecText{grid-area:2 / 2;display:flex;flex-direction:column;min-width:0;gap:12px}
+#ec415 h4{font:650 18px/1.5 var(--font);margin:0 0 7px}
+#ec415 p{margin:6px 0;line-height:1.7;color:var(--body)}
+#ec415 .ecMath{padding:9px 12px;margin:10px 0;border-radius:7px;font:500 15.5px/1.8 var(--mono);color:var(--ink);background:var(--wash);overflow-wrap:anywhere}
+#ec415 .ecMath b{color:var(--green)}
+#ec415 .ecNav{margin-top:auto;padding-top:10px;border-top:1px solid var(--edge)}
+#ec415 .ecCount{color:var(--gray);font:14px var(--mono)}
+#ec415 .ecRange input{width:100%;min-width:0;margin:0;height:30px;accent-color:var(--strong);cursor:pointer;padding:0;border:0;background:transparent;box-shadow:none}
+#ec415 .ecRange button{font-size:19px;min-width:35px;min-height:35px;padding:0}
+#ec415 .ecWalker[hidden],#ec415 .ecPaper{display:none}
+#ec415 .ecReadout{display:flex;gap:0 14px;flex-wrap:wrap;font:550 15px/1.6 var(--mono);color:var(--green)}
+#ec415 .ecReadout span{white-space:nowrap}
+@container sheet (min-width:711px){
+ #ec415 .ecText{min-height:374px}
+}
+@container sheet (min-width:606px) and (max-width:710px){
+ #ec415 .ecText{min-height:360px}
+ #ec415 .ecReadout{font-size:14px;column-gap:9px}
+}
+@container sheet (max-width:710px){
+ #ec415 .ecColumns{padding:12px;gap:9px 12px}
+ #ec415 .ecSteps button{font-size:13px;gap:2px}
+ #ec415 .ecMath{padding:8px 9px;font-size:14px}
+ #ec415 p{font-size:15px}
+ #ec415 .ecKey{column-gap:10px}
+}
+@container sheet (max-width:605px){
+ #ec415 .ecColumns{grid-template-rows: auto auto auto;grid-template-columns:100%;padding:4px 12px 12px;gap:8px}
+ #ec415 .ecSteps{grid-area:1 / 1}
+ #ec415 .ecPlot{grid-area:2 / 1}
+ #ec415 .ecText{grid-area:3 / 1;gap:8px}
+ #ec415 .ecGrid{max-height:clamp(245px,32dvh,320px)}
+ #ec415 .ecGrid .ecMark{font-size:16px}
+ #ec415 .ecGrid text:not(.ecMark){font-size:15px}
+ #ec415 h3,#ec415 h4{font-size:16px}
+ #ec415 .ecHeader{padding:8px 12px}
+ #ec415 .ecModes button{padding:6px 9px;font-size:13px;min-height:34px}
+ #ec415 .ecNav{padding-top:8px}
+ #ec415 p,#ec415 .ecMath{margin:4px 0}
+ #ec415 .ecKey{font-size:12px}
+}
+@container sheet (max-width:358px){
+ #ec415 h3 svg,#ec415 .ecSteps button small{display:none}
+ #ec415 .ecModes button{padding:5px}
+ #ec415 .ecHeader,#ec415 .ecColumns{padding-inline:8px}
+ #ec415 .ecKey{column-gap:7px}
+ #ec415 .ecReadout{font-size:13px}
+}
+@media print{
+ #ec415{border:0;break-inside:avoid;margin-bottom:10pt}
+ #ec415 .ecHeader,#ec415 .ecColumns{display:none}
+ #ec415 .ecPaper{display:grid;grid-template-columns:1fr 1fr;gap:12pt;text-align:center;font-size:10pt}
+ #ec415 .ecPaper svg{max-height:57mm}
+}
 </style>
 <div class="wrap">
 <aside id="side" aria-label="连续讲解目录">
@@ -3698,6 +3785,152 @@ L.forEach((l,i)=>{
 })
 one('#nav').innerHTML=nav
 one('#reader').innerHTML=read
+
+// 4-15 uses the exercise's own coordinates. Only integer positions modulo 23 are points.
+function installPointLesson(sheet){
+ if(!sheet)return
+ const mod=n=>((n%23)+23)%23
+ const P=[13,7],Q=[3,10],pair=([x,y])=>'('+x+', '+y+')'
+ const axis=Array.from({length:23},(_,i)=>i)
+ const curve=axis.flatMap(x=>axis.filter(y=>mod(y*y)===mod(x*x*x+x+1)).map(y=>[x,y]))
+ const stepNames=['找点','斜率','画线','交点','取负']
+ const options=[{double:false,m:2,op:'P + Q',start:9},{double:true,m:10,op:'2P',start:14}].map(o=>{
+   const line=x=>mod(7+o.m*(x-13))
+   const x=mod(o.m*o.m-13-(o.double?13:3))
+   return {...o,line,T:[x,line(x)],R:[x,mod(-line(x))]}
+ })
+ const area=document.createElement('section')
+ area.id='ec415'
+ area.setAttribute('aria-label','4-15 点加与倍点坐标演示')
+ area.innerHTML=`<div class="ecHeader">
+   <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h17M9 14l4-6 6 4"/><circle cx="9" cy="14" r="1.5"/><circle cx="13" cy="8" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>坐标演示</h3>
+   <div class="ecModes" role="group" aria-label="选择运算"><button type="button" data-mode="0">点加 P + Q</button><button type="button" data-mode="1">倍点 2P</button></div>
+ </div>
+ <div class="ecColumns">
+   <div class="ecSteps" role="group" aria-label="选择演示步骤">${stepNames.map((n,i)=>`<button type="button" data-phase="${i}"><small>${i+1}</small>${n}</button>`).join('')}</div>
+   <figure class="ecPlot"><div class="ecDrawing"></div><figcaption class="ecKey"></figcaption></figure>
+   <div class="ecText">
+    <div class="ecNote" aria-live="polite" aria-atomic="true"></div>
+    <div class="ecWalker" hidden>
+     <div class="ecReadout" aria-live="polite" aria-atomic="true"></div>
+     <div class="ecRange"><button type="button" aria-label="向左走一格" data-dx="-1">−</button><input type="range" min="0" max="22" step="1" aria-label="改变横坐标 x，查看对应的纵坐标"><button type="button" aria-label="向右走一格" data-dx="1">+</button></div>
+    </div>
+    <div class="ecNav"><button type="button" class="ecPrev">← 上一步</button><span class="ecCount"></span><button type="button" class="ecNext"></button></div>
+   </div>
+ </div><div class="ecPaper" aria-hidden="true"></div>`
+ const el=sel=>area.querySelector(sel)
+ const X=x=>32+14*x,Y=y=>330-14*y
+ const linePath=(a,b,c,d,paint,width=1,dash='')=>`<path d="M${X(a)} ${Y(b)} L${X(c)} ${Y(d)}" fill="none" stroke="${paint}" stroke-width="${width}" stroke-dasharray="${dash||'none'}"/>`
+ const grey='var(--ec-point)',blue='var(--green)',ink='var(--ink)',paper='var(--paper)',teal='var(--ec-sum)',amber='var(--ec-third)',lc='var(--ec-line)'
+ const dot=([x,y],r,color,stroke='none',w=0)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${color}" stroke="${stroke}" stroke-width="${w}"/>`
+ const label=(p,str,dx,dy,color)=>`<text class="ecMark" x="${X(p[0])+dx}" y="${Y(p[1])+dy}" text-anchor="${dx<0?'end':'start'}" fill="${color}">${str}</text>`
+ const grid=axis.map(i=>linePath(i,0,i,22,'var(--edge)',.75)+linePath(0,i,22,i,'var(--edge)',.75)).join('')+
+  `<path d="M32 10v320h322M28 16l4-6 4 6m312 310 6 4-6 4" fill="none" stroke="var(--gray)" stroke-width="1.3" stroke-linejoin="round"/><g fill="${ink}" font-weight="650"><text x="359" y="334">x</text><text x="14" y="14">y</text></g>`
+ const points=curve.map(p=>dot(p,3.85,grey,paper,1)).join('')
+ function ticks(focus,horizontal){
+   const vals=[...new Set([...focus,...[0,5,10,15,20,22].filter(a=>focus.every(b=>Math.abs(b-a)>1))])]
+   return vals.map(i=>`<text x="${horizontal?X(i):21}" y="${horizontal?350:Y(i)+4}" text-anchor="${horizontal?'middle':'end'}" fill="${focus.includes(i)?blue:'var(--gray)'}" font-weight="${focus.includes(i)?700:400}">${i}</text>`).join('')
+ }
+ function draw(o,k,cursor){
+   const {double:d,m,line,T,R,op}=o
+   const inputs=d?[P]:[P,Q],t=T[0]
+   const pick=k===0?inputs:k===1?[P,[14,7+m]]:k===2?[[cursor,line(cursor)]]:k===3?[T]:[T,R]
+   let g=grid+ticks(k===1?[13]:pick.map(p=>p[0]),true)+ticks(pick.map(p=>p[1]),false)
+   const guide=([x,y])=>linePath(x,0,x,y,lc,1.35,'4 3')+linePath(0,y,x,y,lc,1.35,'4 3')
+   if(k===0||k===2||k===3)g+=pick.map(guide).join('')
+   if(k===1){
+     g+=linePath(13,7,14,7,lc,1.7,'3 2')+linePath(14,7,14,7+m,lc,1.7,'3 2')+linePath(13,7,14,7+m,blue,2.4)
+   }
+   if(k===2||k===3){
+     // Dashes are reading guides only. Never connect across the modulus boundary.
+     g+='<g opacity=".52">'+axis.map(x=>x<22&&line(x)+m<23?linePath(x,line(x),x+1,line(x+1),lc,1.4,'4 3'):'').join('')+'</g>'
+   }
+   if(k===4){
+     const dir=d?1:-1,x=X(t),y=Y(R[1])-dir*10
+     g+=linePath(t,0,t,22,grey,1.1,'3 4')+linePath(0,T[1],t,T[1],amber,1.2,'4 3')+linePath(0,R[1],t,R[1],teal,1.2,'4 3')
+     g+=linePath(t,T[1],t,R[1],teal,2.2)+`<path d="M${x-5} ${y-dir*8}L${x} ${y}l5 ${-dir*8}" fill="none" stroke="${teal}" stroke-width="2.5" stroke-linejoin="round"/>`
+   }
+   g+=points
+   if(k===2||k===3){
+     g+=axis.map(x=>`<rect x="${X(x)-3.4}" y="${Y(line(x))-3.4}" width="6.8" height="6.8" rx="1.3" fill="${lc}" stroke="${paper}" stroke-width=".8"/>`).join('')
+   }
+   for(const p of inputs)g+=dot(p,6.6,blue,paper,2)
+   if(k===0&&d)g+=dot(P,10,'none',blue,1.7)
+   if(k===1){
+     g+=`<rect x="${X(14)-4}" y="${Y(7+m)-4}" width="8" height="8" rx="1" fill="${lc}" stroke="${paper}"/>`+label(P,'+1',3,20,blue)+label([14,7+m/2],'+'+m,9,4,blue)
+   }
+   if(k===2)g+=dot([cursor,line(cursor)],9.4,'none',amber,2.7)
+   if(k>=3){
+     g+=`<path d="M${X(t)} ${Y(T[1])-8}l8 8-8 8-8-8z" fill="${amber}" stroke="${paper}" stroke-width="1.6"/>`
+     g+=label(T,'T '+pair(T),d?9:-11,d?-10:5,amber)
+   }
+   if(k===4)g+=dot(R,7,teal,paper,2)+label(R,op+' '+pair(R),d?10:-11,d?19:5,teal)
+   if(k!==2){
+     g+=label(P,k===1?'P':'P '+pair(P),k===1?-10:11,5,blue)
+     if(!d)g+=label(Q,k===1?'Q':'Q '+pair(Q),k===1?-10:11,k===1?4:17,blue)
+   }
+   const desc=op+'，模 23。P 为 (13, 7)。'+(d?'P 使用两次。':'Q 为 (3, 10)。')+(k>=1?'斜率为 '+m+'。':'')+(k>=3?'第三个交点为 '+pair(T)+'。':'')+(k>=4?'相加得到 '+pair(R)+'。':'')
+   return `<svg viewBox="0 0 375 360" class="ecGrid" role="img" aria-label="${desc}">${g}</svg>`
+ }
+ const notes=[
+   [
+    ['先找到两个已知点','横、纵坐标都只取 0 到 22 的整数。所以这条曲线画出来是一颗颗点。沿虚线先往右，再往上。','<b>P (13, 7)</b>　向右 13 格，向上 7 格<br><b>Q (3, 10)</b>　向右 3 格，向上 10 格','怎样确认 P 在曲线上？代入方程，左边 7² = 49，右边 13³ + 13 + 1 = 2211。两边除以 23 都余 3，所以 P 在曲线上。'],
+    ['从 P 到 Q，斜率是多少？','斜率 λ 表示往右 1 格时，纵坐标要加几。从 P 到 Q，横向走 3 − 13 = −10 格。模 23 时，向左 10 格等于向右 13 格。纵向走 10 − 7 = 3 格。','13 × λ ≡ 3（模 23）<br>13 × 2 = 26 = 23 + 3<br><b>所以 λ = 2</b>','所以要求 3 ÷ 13。因为 13 × 16 除以 23 余 1，所以改算 3 × 16 = 48，取余得 2。'],
+    ['为什么直线会分成几段？','从 P 出发，向右 1 格就向上 2 格。过了 22 就从 0 继续。看蓝色方点，虚线只用来指示走向。','y ≡ 7 + 2 × (x − 13)（模 23）<br>7 是 P 的高度，x − 13 是横向位移。','点「+」，看 (9, 22) 的下一格。'],
+    ['还经过哪个曲线点？','这条线经过 P 和 Q，还经过一个交点 T。把直线代入曲线方程，三个交点的横坐标之和等于 λ²（模 23）。','x<sub>T</sub> ≡ 2² − 13 − 3 = −12 ≡ 11<br>y<sub>T</sub> ≡ 7 + 2 × (11 − 13) = 3<br><b>交点 T = (11, 3)</b>','图中菱形标出了这个交点。还差最后一步，才能得到 P + Q。'],
+    ['同一列，换到另一个点','按椭圆曲线点加的定义，P + Q 是 T 的负点。保留横坐标 11，纵坐标 3 取相反数。','−3 + 23 = 20<br>3 + 20 ≡ 0（模 23）<br><b>P + Q = (11, 20)</b>','卷面公式把取负这一步合进去了。直接算 2 × (13 − 11) − 7 = −3，取余也是 20。']
+   ],[
+    ['2P 就是 P + P','这次只看 P，Q 没有参与。图上两圈标着同一个位置，因为输入的两个点完全重合。','<b>第一个点 P = (13, 7)</b><br><b>第二个点 P = (13, 7)</b>','若沿用两点的斜率公式，分母就是 13 − 13 = 0，无法做除法。这时改用曲线在 P 处的切线。'],
+    ['同一点相加，用切线斜率','曲线是 y² ≡ x³ + x + 1，x 前的系数是 1。倍点时用 (3x² + 1) ÷ (2y)，把 P 的 13 和 7 代进去。','分子　3 × 13² + 1 = 508 ≡ 2<br>分母　2 × 7 = 14<br>14 × 5 = 70 ≡ 1（模 23）<br><b>λ ≡ 2 × 5 = 10</b>','模 23 下除以 14 就是乘 5。从 P 向右 1 格、向上 10 格，得到 (14, 17)。'],
+    ['往右 1 格，往上 10 格','从 P 出发，向右 1 格就向上 10 格。蓝色方点满足同一条切线方程。过了 22 就从 0 继续。','y ≡ 7 + 10 × (x − 13)（模 23）<br>7 是 P 的高度，x − 13 是横向位移。','点「+」，看 (14, 17) 的下一格。'],
+    ['为什么要减两次 13？','切线在 P 处与曲线相切，P 要算两次。从 λ² 里减去两个 13，就得到第三个交点的横坐标。','x<sub>T</sub> ≡ 10² − 13 − 13 = 74 ≡ 5<br>y<sub>T</sub> ≡ 7 + 10 × (5 − 13)<br>　 = −73 ≡ 19（加 4 个 23）<br><b>交点 T = (5, 19)</b>','图中菱形是 T，还要取它的负点。'],
+    ['保留横坐标，纵坐标取负','2P 是交点 T 的负点。沿同一列从 19 走到 4，这两个纵坐标加起来正好是 23。','−19 + 23 = 4<br>19 + 4 ≡ 0（模 23）<br><b>2P = (5, 4)</b>','卷面直接算 10 × (13 − 5) − 7 = 73，减去 3 个 23 也得到 4。']
+   ]
+ ]
+ let mode=0,phase=0
+ const range=el('input')
+ function showX(){
+   const o=options[mode],x=Number(range.value),y=o.line(x),prev=mod(x-1),v=o.line(prev),sum=v+o.m
+   el('.ecDrawing').innerHTML=draw(o,2,x)
+   el('.ecReadout').innerHTML='<span>'+pair([prev,v])+' → '+pair([x,y])+'</span><span>'+v+' + '+o.m+(sum>=23?' − 23':'')+' = '+y+'</span>'
+   el('.ecNote p:last-child').textContent=x===o.start?notes[mode][2][3]:x===0?'横坐标也取余。从 22 向右走一格，会回到 0。':sum>=23?'纵坐标超过 22，减去 23 回到下方。':'点「+」向右走，或拖动滑块。'
+   range.setAttribute('aria-valuetext','横坐标 '+x+'，纵坐标 '+y)
+ }
+ function render(){
+   const o=options[mode]
+   area.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.mode===mode)))
+   area.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-current',+b.dataset.phase===phase?'step':'false'))
+   const [title,body,math,tip]=notes[mode][phase]
+   el('.ecNote').innerHTML=`<h4>${title}</h4><p>${body}</p><div class="ecMath">${math}</div><p>${tip}</p>`
+   el('.ecWalker').hidden=phase!==2
+   if(phase===2){range.value=o.start;showX()}
+   else el('.ecDrawing').innerHTML=draw(o,phase)
+   const keys=[[['','曲线上的点'],['given','已知点']],[['','曲线上的点'],['line','向右走一格']],[['','曲线上的点'],['line',mode?'切线上的点':'直线上的点']],[['','曲线上的点'],['line',mode?'切线上的点':'直线上的点'],['third','交点 T']],[['third','交点 T'],['sum',o.op]]]
+   el('.ecKey').innerHTML=keys[phase].map(([cls,name])=>`<span><i class="${cls}"></i>${name}</span>`).join('')
+   el('.ecPrev').disabled=phase===0
+   el('.ecCount').textContent=(phase+1)+' / 5'
+   el('.ecNext').textContent=phase===4?(mode?'再看点加 →':'接着看倍点 →'):'下一步 →'
+ }
+ range.addEventListener('input',showX)
+ area.addEventListener('click',e=>{
+   const b=e.target.closest('button')
+   if(!b)return
+   if(b.hasAttribute('data-dx')){range.value=mod(+range.value+Number(b.dataset.dx));showX();return}
+   if(b.hasAttribute('data-mode')){mode=Number(b.dataset.mode);phase=0}
+   else if(b.hasAttribute('data-phase'))phase=Number(b.dataset.phase)
+   else if(b.classList.contains('ecPrev'))phase=Math.max(0,phase-1)
+   else if(phase===4){mode=1-mode;phase=0}
+   else phase++
+   render()
+   const top=sheet.closest('.readunit').querySelector('.prompt').getBoundingClientRect().bottom
+   const plotTop=el('.ecSteps').getBoundingClientRect().top
+   if(plotTop<top)window.scrollBy({top:plotTop-top-6,behavior:'instant'})
+ })
+ el('.ecPaper').innerHTML=options.map(o=>`<div>${draw(o,4)}<b>${o.op} = ${pair(o.R)}</b><br>交点 T = ${pair(o.T)}，纵坐标取相反数。</div>`).join('')
+ render()
+ sheet.before(area)
+}
+installPointLesson(one('#solve4-15'))
 
 // Let readers locate a value themselves. Keep the whole table as one keyboard stop.
 function enableS1Lookup(table,out){
