@@ -2150,6 +2150,22 @@ button.btn.grade{padding:11px 20px;min-height:44px}
 #nav .lessonItem .priorityTag{display:inline-flex;flex:0 0 auto;margin:0;color:var(--gold);line-height:1}
 #nav .priorityTag svg{width:12px;height:12px;display:block}
 #nav .navMeta .difficulty{margin:0;gap:0}
+#nav{container-type:inline-size}
+#nav .chanceNote{margin-left:auto;white-space:nowrap;color:var(--gray);font:400 12px/1.5 var(--font)}
+#nav .lessonItem .navMeta{gap:8px;color:inherit}
+#nav .navMeta .difficulty{width:50px;justify-content:flex-end}
+#nav .examChance{font:600 13px/1.45 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gray)}
+#nav .examChance.high{color:var(--green);font-weight:700}
+#nav .lessonItem:is(.completed,.held) .examChance{color:inherit}
+@container (min-width:299px) and (max-width:315px){
+ #nav .lessonItem{column-gap:4px;padding-inline:6px}
+ #nav .lessonItem .navMeta{gap:6px}
+}
+@container (width < 299px){
+ #nav .item[href="#begin"]{gap:6px;padding-inline:6px;flex-wrap:wrap}
+ #nav .lessonItem .navMeta{flex-direction:column;align-items:flex-end;gap:2px}
+ #nav .lessonItem .examChance{line-height:1.2}
+}
 #nav .lessonItem .difficulty,#reader .difficulty,#paper .difficulty{color:var(--gray)}
 #nav .lessonItem.completed .difficulty{color:var(--done-ink)}
 #nav .lessonItem .difficulty svg{width:10px;height:10px;flex-shrink:0}
@@ -3742,13 +3758,21 @@ function showFrame(el,i){
 function norm(x){return String(x).normalize('NFKC').trim().toUpperCase().replace(/[\s()。！!]/g,'').replace(/−/g,'-').replace(/、/g,',')}
 
 let view='',inspecting=false
-let nav='<a class="item" href="#begin"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16M12 21V8m-6 6 6-6 6 6"/></svg>讲义开头</a>',read='',g=0
+let nav='<a class="item" href="#begin"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16M12 21V8m-6 6 6-6 6 6"/></svg>讲义开头<small class="chanceNote" aria-hidden="true">出题概率由gpt6.3Astra预测</small></a>',read='',g=0
 const difficulty={
  '2-5':1,'2-7':2,'2-9':4,
  '3-8':2,'3-10':3,'3-13':1,'3-15':2,
  '4-12':4,'4-13':2,'4-15':4,'4-17':5,'4-18':1,
  '5-13':4,'6-11':2,'7-5':3,'7-6':4,'7-11':4,'7-12':5,
  '8-5':2,'9-4':3,'9-7':3,'9-8':3
+}
+// 同类题（含变式）的主观预测。四道补估题用区间表示。
+const examChances={
+ '2-5':25,'2-7':55,'2-9':10,
+ '3-8':25,'3-10':50,'3-13':10,'3-15':10,
+ '4-12':'≤5','4-13':'≤5','4-15':'5–10','4-17':'≤5','4-18':5,
+ '5-13':75,'6-11':60,'7-5':45,'7-6':5,'7-11':35,'7-12':10,
+ '8-5':5,'9-4':15,'9-7':45,'9-8':35
 }
 const topicNames={2:'古典密码学计算题',3:'分组密码计算题',5:'密钥管理计算题',6:'哈希函数',7:'签名算法',9:'流密码'}
 const priorityIcon='<b class="priorityTag" title="重点复习" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.4 15.25 8 22.6 9.06 17.3 14.24 18.55 21.56 12 18.1 5.45 21.56 6.7 14.24 1.4 9.06 8.75 8Z"/></svg></b>'
@@ -3775,11 +3799,14 @@ L.forEach((l,i)=>{
  {
   if(g!==c){nav+='<h3><span>第 '+c+' 章　'+chapters[c]+'</span>'+(topicNames[c]?'<span class="examName">（'+topicNames[c]+'）</span>':'')+'</h3>';g=c}
   const focus=priorityNos.has(no)
+  const chance=examChances[no]
+  const chanceLabel='同类题预测概率 '+chance+'%'+(typeof chance==='string'?'（补估）':'')
+  const chanceMark='<small class="examChance'+(typeof chance==='number'&&chance>=35?' high':'')+'" title="'+chanceLabel+'，含原题与变式，仅供复习参考">'+chance+'%</small>'
   const sheet=examSheets[no]
   const memo='<div class="xTips"><p><b>易错点</b><span>'+sheet.warn+'</span></p><p><b>记忆口诀</b><span>'+sheet.memo+'</span></p></div>'
   const exam='<div class="xSheet" id="solve'+no+'"><div class="xHead"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 11l9-9 4 4-9 9-5 1zM16 4l4 4"/></svg>考场规范解答</h3><a class="xSkip" href="#walk'+no+'" aria-label="第 '+no+' 题，查看逐步讲解">看详解 ↓</a></div>'+(sheet.scope?'<div class="xScope">'+sheet.scope+'</div>':'')+'<div class="xWork">'+sheet.work+'</div></div>'
   const walk='<div class="xWalk" id="walk'+no+'"><div class="xHead"><h3>零基础逐步讲解</h3><a class="xSkip" href="#solve'+no+'" aria-label="第 '+no+' 题，回看考场规范解答">回看解答 ↑</a></div><p class="lead">'+l.goal+'</p>'
-  nav+='<a href="#'+anchor+'" class="item lessonItem" aria-label="第 '+(i+1)+' 题，共 '+L.length+' 题，作业 '+no+'，'+names[i]+(focus?'，重点':'')+'，难度 '+difficulty[no]+' / 5"><i class="order">'+String(i+1).padStart(2,'0')+'</i><span class="bookNo">'+no+'</span><span class="navName">'+names[i]+(focus?priorityIcon:'')+'</span><span class="navMeta">'+difficultyMarks(no)+'</span></a>'
+  nav+='<a href="#'+anchor+'" class="item lessonItem" aria-label="第 '+(i+1)+' 题，共 '+L.length+' 题，作业 '+no+'，'+names[i]+(focus?'，重点':'')+'，'+chanceLabel+'，难度 '+difficulty[no]+' / 5"><i class="order">'+String(i+1).padStart(2,'0')+'</i><span class="bookNo">'+no+'</span><span class="navName">'+names[i]+(focus?priorityIcon:'')+'</span><span class="navMeta">'+chanceMark+difficultyMarks(no)+'</span></a>'
   read+='<section class="readunit" id="'+anchor+'"><div class="eyebrow"><span>'+no+'</span>'+chapters[c]+difficultyMarks(no,true)+(l.limited?'<em>部分讲解</em>':'')+'</div><div class="prompt"><div class="promptBar"><h2><span class="promptNo">'+no+'</span>'+l.title+'</h2><button type="button" class="foldQ" aria-expanded="true" aria-controls="question'+no+'"><span>收起题目</span><svg class="foldArrow" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 9 6.5 6.5L18.5 9"/></svg></button></div><div id="question'+no+'" class="question"><small>作业题意</small>'+l.q+'</div></div>'+exam+walk+'<div class="explained">'+walkSteps(l)+'<div class="resultbox"><strong>本题小结</strong>'+l.answer+'<div class="note">'+l.tip+'</div></div></div></div>'+memo+'<p class="unitfoot"><label class="learnToggle"><input type="checkbox" autocomplete="off" class="learnCheck" data-lesson="'+no+'" aria-label="第 '+(i+1)+' 题，作业 '+no+'，已学完本题">已学完本题</label><label class="learnToggle waitToggle"><input type="checkbox" autocomplete="off" class="waitCheck" data-lesson="'+no+'" aria-label="作业 '+no+'，暂时先放着">暂时先放着</label><span class="footOrder">第 '+(i+1)+' / 22 题</span>'+(i<L.length-1?'<a href="#l'+L[i+1].no+'">下一题　'+L[i+1].no+' →</a>':'')+'</p></section>'
  }
 })
